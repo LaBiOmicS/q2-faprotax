@@ -24,7 +24,7 @@ source:
 {% else %}
   url: https://github.com/LaBiOmicS/q2-faprotax/archive/refs/tags/{{ version }}.tar.gz
   # curl -sL <url> | sha256sum
-  sha256: 0eb1b3889f8ae9099857de69614e1d123bdf94ad561a166d9e77d2eceffe4c4a
+  sha256: 276eb4896861ce68a65c6dc7f349d67a590f5274fa3cbc4e8f10fff4668c0939
 {% endif %}
 
 build:
