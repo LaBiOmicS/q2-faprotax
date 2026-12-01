@@ -1,0 +1,80 @@
+# conda recipe for q2-faprotax (conda-build / bioconda format).
+#
+# qiime2, q2-types and q2templates are only published on the QIIME 2
+# channel (https://packages.qiime2.org), not on conda-forge or bioconda, so
+# this recipe cannot be accepted by either today. Build it for an own
+# channel:
+#
+#   conda build recipe \
+#     -c https://packages.qiime2.org/qiime2/2026.10/qiime2/released \
+#     -c conda-forge -c bioconda
+#   anaconda upload --user labiomics <path to the .conda file>
+#
+# Set Q2P_LOCAL_SOURCE=1 to build from this checkout instead of the tag.
+{% set name = "q2-faprotax" %}
+{% set version = "2026.12.1" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+{% if environ.get("Q2P_LOCAL_SOURCE") %}
+  path: ..
+{% else %}
+  url: https://github.com/LaBiOmicS/q2-faprotax/archive/refs/tags/{{ version }}.tar.gz
+  # curl -sL <url> | sha256sum
+  sha256: 0eb1b3889f8ae9099857de69614e1d123bdf94ad561a166d9e77d2eceffe4c4a
+{% endif %}
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  run_exports: []
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=64
+  run:
+    - python >=3.10
+    - qiime2 >=2024.10
+    - q2-types >=2024.10
+    - q2templates >=2024.10
+    - numpy
+    - scipy
+    - pandas
+    - biom-format
+    - matplotlib-base
+
+test:
+  requires:
+    - pytest
+    - q2cli
+  imports:
+    - q2_faprotax
+    - q2_faprotax.plugin_setup
+  commands:
+    - qiime dev refresh-cache
+    - qiime faprotax --help
+    - pytest -q --pyargs q2_faprotax
+
+about:
+  home: https://github.com/LaBiOmicS/q2-faprotax
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: QIIME 2 plugin for functional annotation of prokaryotic taxa with FAPROTAX.
+  description: |
+    Converts a feature table and its taxonomy into FAPROTAX functional-group
+    profiles (Louca et al. 2016) with the same rules as the official
+    collapse_table.py, using the bundled FAPROTAX 1.2.12 database
+    (unmodified, under its own license) or a user-supplied release.
+  doc_url: https://labiomics.github.io/q2-faprotax/
+  dev_url: https://github.com/LaBiOmicS/q2-faprotax
+
+extra:
+  recipe-maintainers:
+    - TODO-AUTHOR  # GitHub handle

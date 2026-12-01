@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}q2-faprotax: {{ title }}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-12">
+  <h1>{{ title }}</h1>
+  <p>
+    {{ n_samples }} samples, {{ n_features }} features.
+    Database: {% if custom_db %}user-supplied{% else %}bundled{% endif %} FAPROTAX
+    version {{ db_version|e }} (sha256 {{ db_sha }}&hellip;), {{ n_db_groups }} functional groups.
+    {% if min_confidence > 0 %}Features with taxonomy confidence &lt; {{ min_confidence }} were left
+    unassigned ({{ n_low_conf }} features).{% endif %}
+    {% if name_aliases %}<strong>Name aliases were on</strong>: current phylum/class names were
+    supplemented with the names used by FAPROTAX, so results differ from the official
+    <code>collapse_table.py</code>.{% endif %}
+  </p>
+  {% for n in notes %}<div class="alert alert-warning">{{ n|e }}</div>{% endfor %}
+
+  <h2>Assignment coverage</h2>
+  <p>
+    {{ n_assigned_features }} features ({{ '%.1f' % pct_assigned_features }}%) were assigned to at
+    least one function. Per sample, the reads in assigned features are
+    {{ '%.1f' % frac_median }}% of all reads (median; range {{ '%.1f' % frac_min }}&ndash;{{ '%.1f' % frac_max }}%).
+    The remaining reads have <em>no annotation</em>: they are not evidence that a function is absent.
+  </p>
+  <img class="img-responsive" src="{{ figures.coverage }}" alt="Histogram of the fraction of reads assigned per sample">
+
+  <h2>Functions</h2>
+  <p>
+    {{ n_functions }} of {{ n_db_groups }} groups have reads.
+    Percentages are relative to <strong>all</strong> reads of each sample (FAPROTAX
+    <code>columns_before_collapsing</code> normalisation). Groups overlap and are nested
+    (e.g. <em>nitrification</em> contains <em>aerobic_ammonia_oxidation</em>), so percentages
+    of different functions must not be added up.
+  </p>
+  {% if figures.top %}<img class="img-responsive" src="{{ figures.top }}" alt="Top functions by mean percentage of reads">{% endif %}
+  <div class="table-responsive">{{ summary_table|safe }}</div>
+  {% if unrepresented %}
+  <p class="text-muted">Groups without reads: {{ unrepresented|join(', ')|e }}.</p>
+  {% endif %}
+
+  {% if tests_table %}
+  <h2>Comparison across <code>{{ column|e }}</code></h2>
+  <p>
+    Kruskal&ndash;Wallis test of the percentage of reads per function across {{ n_groups }} groups,
+    with Benjamini&ndash;Hochberg q-values and the &epsilon;&sup2; effect size. The test assumes
+    independent samples: repeated samples of the same subject or site violate it.
+    FAPROTAX profiles are inferred from taxonomy, so a difference in a function is a difference in
+    the abundance of the taxa annotated with it.
+  </p>
+  {% if figures.heatmap %}<img class="img-responsive" src="{{ figures.heatmap }}" alt="Heatmap of mean percentage per group">{% endif %}
+  <div class="table-responsive">{{ tests_table|safe }}</div>
+  {% endif %}
+
+  <h2>Downloads</h2>
+  <ul>
+    <li><a href="functional-counts.tsv">functional-counts.tsv</a>: reads per function and sample.</li>
+    <li><a href="functional-relative.tsv">functional-relative.tsv</a>: fraction of all reads of the sample.</li>
+    <li><a href="function-summary.tsv">function-summary.tsv</a></li>
+    <li><a href="sample-coverage.tsv">sample-coverage.tsv</a>: depth and assigned fraction per sample.</li>
+    <li><a href="feature-assignments.tsv">feature-assignments.tsv</a>: functions of each assigned feature.</li>
+    <li><a href="matched-members.tsv">matched-members.tsv</a>: database entries that matched at least one feature.</li>
+    {% if tests_table %}<li><a href="group-tests.tsv">group-tests.tsv</a>, <a href="group-means.tsv">group-means.tsv</a></li>{% endif %}
+  </ul>
+
+  <h2>Caveats</h2>
+  <p class="text-muted">
+    FAPROTAX assigns a function to a taxon when all its cultured members are known to perform it,
+    and assumes that uncultured members do too (Louca et al. 2016). Annotations depend on the
+    taxonomy strings: many entries name a genus or species, and some also name the phylum or class
+    under its pre-2021 name.
+  </p>
+</div></div>
+{% endblock %}

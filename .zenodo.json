@@ -1,0 +1,20 @@
+{
+  "title": "q2-faprotax: a QIIME 2 plugin for functional annotation of prokaryotic taxa with FAPROTAX",
+  "upload_type": "software",
+  "version": "2026.12.1",
+  "description": "<p>QIIME 2 plugin that converts a feature table and its taxonomy into FAPROTAX functional-group profiles (Louca et al. 2016). It is a Python implementation of the official FAPROTAX collapse_table.py, with identical assignments on four real label sets, and bundles FAPROTAX 1.2.12 unmodified (under its own license). It reports the fraction of reads annotated per sample, the features behind each function and group comparisons, and can follow current SILVA/GTDB phylum, class and order names with the names FAPROTAX uses.</p>",
+  "creators": [
+    {
+      "name": "LaBiOmicS",
+      "affiliation": "Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["QIIME 2", "microbiome", "FAPROTAX", "functional annotation", "16S rRNA", "prokaryotes"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/LaBiOmicS/q2-faprotax", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.1126/science.aaf4507", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1038/s41587-019-0209-9", "relation": "references", "scheme": "doi"}
+  ]
+}

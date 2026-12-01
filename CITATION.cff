@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use q2-faprotax in your research, please cite it as below, together with the FAPROTAX paper (Louca et al. 2016) and QIIME 2 (see README.md, Citations)."
+title: "q2-faprotax: a QIIME 2 plugin for functional annotation of prokaryotic taxa with FAPROTAX"
+version: 2026.12.1
+date-released: 2026-12-01
+url: "https://labiomics.github.io/q2-faprotax/"
+repository-code: "https://github.com/LaBiOmicS/q2-faprotax"
+license: MIT
+type: software
+authors:
+  - name: "LaBiOmicS — Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes"
+    website: "https://github.com/LaBiOmicS"
+# TODO-AUTHOR: add the Zenodo concept DOI after the first deposit
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.[TODO]"
+references:
+  - type: article
+    authors:
+      - family-names: Louca
+        given-names: Stilianos
+      - family-names: Parfrey
+        given-names: Laura Wegener
+      - family-names: Doebeli
+        given-names: Michael
+    title: "Decoupling function and taxonomy in the global ocean microbiome"
+    journal: Science
+    volume: 353
+    issue: 6305
+    start: 1272
+    end: 1277
+    year: 2016
+    doi: 10.1126/science.aaf4507
+keywords:
+  - qiime2
+  - faprotax
+  - microbiome
+  - functional-annotation
+  - 16S-rRNA-amplicon
+  - bioinformatics
